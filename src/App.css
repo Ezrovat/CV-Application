@@ -1,0 +1,60 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-main-color:#F2EFE9;
+  --bg-label-color:#E2E4DD;
+  --page-number-color:#355E50;
+  --text-color:#252525;
+  --line-color: #D6D6D6;
+}
+
+html {
+  padding:0rem 1rem;
+  background-color: var(--bg-main-color);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+  display:flex;
+  gap:0.3rem;
+  border-bottom:1px solid var(--line-color);
+  padding:0 0 1rem 0;
+}
+
+.pagination {
+  background-color: var(--bg-label-color);
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  margin: 1rem 0;
+  display:inline-flex;
+  gap:0.2rem;
+  font-size:1rem;
+}
+
+.page-id {
+  color: var(--page-number-color);
+}
+
+.page-title, .page-id {
+  font-weight:700;
+}
+
+.main-title h3{
+  font-size:1.2rem;
+}
+
+.main-title p {
+  font-size:0.7rem;
+  color: var(--text-color);
+}
+
+main {
+  padding:1rem;
+  background-color: white;
+  border:1px solid var(--line-color);
+  border-radius: 0.5rem;
+}
