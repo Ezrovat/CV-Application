@@ -16,6 +16,8 @@ html {
   padding:0rem 1rem;
   background-color: var(--bg-main-color);
   font-family: Arial, Helvetica, sans-serif;
+  max-width:1200px;
+  margin:auto;
 }
 
 header {
