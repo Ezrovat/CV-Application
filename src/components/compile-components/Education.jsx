@@ -8,7 +8,7 @@ export default function Education({ id, school, degree, start, end, onSubmit }) 
                 <h4>Formazione</h4>
             </div>
 
-            <form id="education" action="#" onSubmit={onSubmit}>
+            <form action="#" onSubmit={onSubmit}>
                 <Input
                     type="hidden"
                     name="id"
