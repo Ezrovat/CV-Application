@@ -46,7 +46,6 @@ export default function Education({ id, school, degree, start, end, onSubmit }) 
                     ></Input>
                 </div>
                 <button type="submit" >Salva</button>
-                <button type="button" >Aggiungi un altro</button>
             </form>
         </div>
     );

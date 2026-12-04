@@ -1,0 +1,17 @@
+Tool: built-in image_gen
+Edit target: cv-design-reference.png (previous version)
+
+Use case: precise-object-edit. Asset type: Italian CV builder UI design reference.
+Input image: the provided local PNG is the EDIT TARGET.
+Update this exact two-column reference mockup to clearly support MULTIPLE education entries and MULTIPLE work experiences. Preserve the existing visual identity: cream background, white rounded panels, thin gray borders, dark green accents, black sans-serif typography, document icon, "Il mio CV" headers, "01 / COMPILA" and "02 / VISUALIZZA". Keep all copy in Italian, crisp and readable. Extend canvas vertically as necessary so nothing is clipped.
+
+LEFT COLUMN:
+Personal details section stays as in the original.
+One enclosing "02 Formazione" section, with a small saved-entry summary card "Liceo scientifico Fermi", "Diploma scientifico · 2018", with a small "Modifica" control. Below it show an expanded second education entry labeled "Formazione 2" with Scuola / Università = "Università di Bologna", Titolo di studio = "Laurea in Comunicazione", Inizio = "09/2018", Fine = "07/2023", and its own filled green "Salva" button. At the bottom of the enclosing section, clearly separated from the form save action, place a FULL WIDTH green outline button with text "+ Aggiungi formazione".
+One enclosing "03 Esperienza lavorativa" section, with a small saved-entry summary card "Social media intern", "Studio Forma · 2022 – 2023", with "Modifica". Below show an expanded second entry "Esperienza 2", with Azienda = "Studio Forma", Ruolo = "Assistente marketing", Responsabilità principali = "Gestione dei contenuti social e supporto alle campagne.", Da = "09/2023", A = "06/2025", and its own filled green "Salva" button. At bottom of enclosing section a FULL WIDTH green outline button "+ Aggiungi esperienza". Use consistent spacing.
+
+RIGHT COLUMN:
+Preserve Giulia Rossi name, email and phone. Show TWO education entries under FORMAZIONE: Università di Bologna / Laurea in Comunicazione / 2018 – 2023, then Liceo scientifico Fermi / Diploma scientifico / 2013 – 2018.
+Show TWO work entries under ESPERIENZA LAVORATIVA: Assistente marketing / Studio Forma / Settembre 2023 – Giugno 2025 / bullet Gestione dei contenuti social e supporto alle campagne. Then Social media intern / Studio Forma / Settembre 2022 – Agosto 2023 / bullet Supporto alla creazione di contenuti social.
+Keep green outline Modifica controls. Preserve footer "Modifica → aggiorna i campi → salva".
+The result must be a polished reference image for someone learning React to implement, faithful to the original design. No code, no explanatory sidebars, no decorative additions.

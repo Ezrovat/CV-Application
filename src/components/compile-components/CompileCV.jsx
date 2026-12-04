@@ -3,6 +3,7 @@ import Education from "./Education";
 import Experience from "./Experience";
 import "./SectionForm.css";
 import { useState } from "react";
+import {makeExperience, makeEducation, extractFormData} from "../../utility";
 
 const cvData = {
     name: "",
@@ -10,30 +11,15 @@ const cvData = {
     email: "",
     phone: "",
     experience: [
-        {
-            id: 1,
-            company: "",
-            position: "",
-            start: "",
-            end: "",
-            description: ""
-        }
+        makeExperience()
     ],
     education: [
-        {
-            id: 1,
-            school: "",
-            degree: "",
-            start: "",
-            end: ""
-        }
+        makeEducation()
     ]
 }
 
-function extractFormData(form) {
-    const formData = new FormData(form);
-    return Object.fromEntries(formData);
-}
+
+
 
 export default function CompileCV() {
     const [cv, setCV] = useState(cvData);
@@ -72,6 +58,20 @@ export default function CompileCV() {
         }));
     }
 
+    function handleAddExperience() {
+        setCV(prevCv => ({
+            ...prevCv,
+            experience: [
+                ...prevCv.experience,
+                makeExperience()
+            ]
+        }));
+    }
+
+    function handleAddEducation() {
+
+    }
+
     return (
         <>
         <PersonalInfo
@@ -89,6 +89,8 @@ export default function CompileCV() {
             )
         })}
 
+        <button className="add-button">+ Aggiungi formazione</button>
+
         {cv.experience.map(exp => {
             return (
                 <Experience
@@ -98,6 +100,8 @@ export default function CompileCV() {
                 ></Experience>
             )
         })}
+
+        <button className="add-button" onClick={handleAddExperience}>+ Aggiungi esperienza</button>
 
         </>
     )
