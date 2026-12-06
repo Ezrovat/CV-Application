@@ -10,13 +10,14 @@
   --page-number-color:#355E50;
   --text-color:#252525;
   --line-color: #D6D6D6;
+  --light-text-color: #989797;
 }
 
 html {
   padding:0rem 1rem;
   background-color: var(--bg-main-color);
   font-family: Arial, Helvetica, sans-serif;
-  max-width:1200px;
+  max-width:750px;
   margin:auto;
 }
 

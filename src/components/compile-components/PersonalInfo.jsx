@@ -1,13 +1,15 @@
 import Input from "./Input";
+import FormHeader from "./FormHeader";
 
-export default function PersonalInfo({name, surname, email, phone, isDialog, onSubmit}) {
+export default function PersonalInfo({formCount, name, surname, email, phone, isDialog, onSubmit}) {
     return (
         <div className="form-section">
 
-            <div className="section-heading">
-                <span>01</span> 
-                <h4>Informazioni personali</h4>
-            </div>
+            <FormHeader 
+                formCount={formCount}
+                title="Informazioni personali"
+            >
+            </FormHeader>
 
             <form id="personal-info" action="#" onSubmit={onSubmit} >
 
@@ -15,13 +17,13 @@ export default function PersonalInfo({name, surname, email, phone, isDialog, onS
                     <Input
                         label="Nome"
                         placeholder=""
-                        value={name}
+                        initialValue={name}
                         type="text"
                         name="name">
                     </Input>
                     <Input
                         label="Cognome"
-                        value={surname}
+                        initialValue={surname}
                         placeholder=""
                         type="text"
                         name="surname">
@@ -30,20 +32,20 @@ export default function PersonalInfo({name, surname, email, phone, isDialog, onS
                 <div className="split-information">
                     <Input
                         label="Email"
-                        value={email}
+                        initialValue={email}
                         placeholder=""
                         type="email"
                         name="email">
                     </Input>
                     <Input
                         label="Telefono"
-                        value={phone}
+                        initialValue={phone}
                         placeholder=""
                         type="tel"
                         name="phone">
                     </Input>
                 </div>
-                <button type="submit" >Salva</button>
+                <button type="submit">Salva</button>
             </form>
         
         </div>

@@ -2,34 +2,31 @@ import PersonalInfo from "./PersonalInfo";
 import Education from "./Education";
 import Experience from "./Experience";
 import "./SectionForm.css";
+import Toastify from 'toastify-js'
+import "toastify-js/src/toastify.css";
 import { useState } from "react";
 import {makeExperience, makeEducation, extractFormData} from "../../utility";
 
-const cvData = {
-    name: "",
-    surname: "",
-    email: "",
-    phone: "",
-    experience: [
-        makeExperience()
-    ],
-    education: [
-        makeEducation()
-    ]
+function showToast(e,text) {
+    !e.nativeEvent?.detail?.saveAllEvent && Toastify({
+        text,
+        duration: 3000
+    }).showToast();
 }
 
-
-
-
-export default function CompileCV() {
-    const [cv, setCV] = useState(cvData);
+export default function CompileCV({cv, setCV, setPage}) {
+    
     console.log(cv);
+    let formCount = 0;
+
 
     function handleSubmit(e) {
         e.preventDefault();
         const data = extractFormData(e.target);
 
         setCV({...cv, ...data});
+
+        showToast(e,"Salvato con successo");
 
     }
 
@@ -44,6 +41,8 @@ export default function CompileCV() {
             ),
         }));
 
+        showToast(e,"Salvato con successo");
+
     }
 
     function handleExperienceSubmit(e) {
@@ -56,6 +55,8 @@ export default function CompileCV() {
                 String(exp.id) === data.id ? {...exp, ...data} : exp
             ),
         }));
+
+        showToast(e,"Salvato con successo");
     }
 
     function handleAddExperience() {
@@ -69,12 +70,31 @@ export default function CompileCV() {
     }
 
     function handleAddEducation() {
+        setCV(prevCv => ({
+            ...prevCv,
+            education: [
+                ...prevCv.education,
+                makeEducation()
+            ]
+        }))
+    }
 
+    function createCV() {
+        const forms = document.querySelectorAll("form");
+        forms.forEach(form => form.dispatchEvent(new CustomEvent("submit", {
+            bubbles: true,
+            cancelable: true,
+            detail: {
+                saveAllEvent: true
+            }
+        })));
+        setPage("preview");
     }
 
     return (
         <>
         <PersonalInfo
+            formCount={++formCount}
             {...cv}
             onSubmit={handleSubmit}
         ></PersonalInfo>
@@ -82,19 +102,21 @@ export default function CompileCV() {
         {cv.education.map(edu => {
             return (
                 <Education
-                    key={edu.id}
+                    key={`edu-${edu.id}`}
+                    formCount={++formCount}
                     {...edu}
                     onSubmit={handleEducationSubmit}
                 ></Education>
             )
         })}
 
-        <button className="add-button">+ Aggiungi formazione</button>
+        <button className="add-button" onClick={handleAddEducation}>+ Aggiungi formazione</button>
 
         {cv.experience.map(exp => {
             return (
                 <Experience
-                    key={exp.id}
+                    key={`exp-${exp.id}`}
+                    formCount={++formCount}
                     {...exp}
                     onSubmit={handleExperienceSubmit}
                 ></Experience>
@@ -102,6 +124,8 @@ export default function CompileCV() {
         })}
 
         <button className="add-button" onClick={handleAddExperience}>+ Aggiungi esperienza</button>
+
+        <button className="save-all" onClick={createCV}>Crea CV</button>
 
         </>
     )

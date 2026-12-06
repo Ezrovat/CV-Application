@@ -1,4 +1,16 @@
 Tool: built-in image_gen
+Latest edit: global save and create CV action (built-in image_gen)
+
+Use case: precise-object-edit.
+Asset type: Italian CV builder UI design reference.
+Input image: the provided PNG is the EDIT TARGET.
+Make one focused UI change: add a prominent global action button to save ALL form changes and create the CV.
+Placement: at the very bottom of the LEFT "01 / COMPILA" panel, below the entire "03 Esperienza lavorativa" section and its existing "+ Aggiungi esperienza" outline button. The new action must be outside all individual section cards, clearly a global action applying to the whole form.
+Button text (verbatim): "Salva tutto e crea CV".
+Style: solid dark forest green matching existing green Save buttons, bold white centered Italian text, gently rounded corners, full width aligned to section cards, approximately 48px tall with comfortable vertical padding, separated from the last section by 20px whitespace. This should visually read as the main final action. Increase the left outer panel height and extend canvas bottom as necessary so nothing is clipped. Preserve the two column proportions and readable text.
+Invariants: preserve every existing section, field, saved summary, personal information, both "+ Aggiungi formazione" and "+ Aggiungi esperienza" buttons, local "Salva" controls, all preview content on the RIGHT "02 / VISUALIZZA" panel, existing document icons, headings, thin gray borders, typography, cream backdrop and white panel design. Do not remove any content to fit the button. The right CV preview stays unchanged. No extra controls, no new prose, no code, no decorative additions. Only add the requested global action and the space it requires.
+
+Previous edit prompt:
 Edit target: cv-design-reference.png (previous version)
 
 Use case: precise-object-edit. Asset type: Italian CV builder UI design reference.

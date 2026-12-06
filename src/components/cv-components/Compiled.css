@@ -1,0 +1,49 @@
+.cv-section {
+    padding:1rem;
+    min-height:130px;
+    border-bottom: 1px solid var(--line-color);
+}
+
+
+
+li {
+    margin:5px 30px;
+}
+
+.cv-section button {
+    margin-top:0.4rem;
+    align-self:flex-start;
+    background-color: white;
+    border:2px solid var(--color-primary);
+    color:var(--color-primary);
+    cursor:pointer;
+    
+}
+
+.cv-section button:hover {
+    background-color: var(--color-primary);
+    color:white;
+}
+
+.main-info{
+    margin-top:5px;
+    font-size:0.9rem;
+    color:var(--text-color);
+}
+
+.section-title{
+    font-size:1.2rem;
+    font-weight:bold;
+    margin:1rem 1rem 0.5rem 1rem;
+    color:var(--color-primary);
+}
+
+.secondary-info {
+    margin-top:5px;
+    font-size:0.8rem;
+    color:var(--light-text-color);
+}
+
+.back-button {
+    width:100%;
+}

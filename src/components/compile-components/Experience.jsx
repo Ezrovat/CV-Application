@@ -1,12 +1,14 @@
+import FormHeader from "./FormHeader";
 import Input from "./Input";
 
-export default function Experience({id,company, position, start, end, description, onSubmit}) {
+export default function Experience({formCount,id,company, position, start, end, description, onSubmit}) {
     return (
         <div className="form-section">
-            <div className="section-heading">
-                <span>03</span>
-                <h4>Esperienza</h4>
-            </div>
+            <FormHeader 
+                formCount={formCount}
+                title="Esperienza"
+            >
+            </FormHeader>
 
             <form action="#" onSubmit={onSubmit}>
                 <Input
@@ -17,14 +19,14 @@ export default function Experience({id,company, position, start, end, descriptio
                 <Input
                     label="Azienda"
                     placeholder=""
-                    value={company}
+                    initialValue={company}
                     type="text"
                     name="company"
                 ></Input>
                 <Input
                     label="Ruolo"
                     placeholder=""
-                    value={position}
+                    initialValue={position}
                     type="text"
                     name="position"
                 ></Input>
@@ -32,21 +34,23 @@ export default function Experience({id,company, position, start, end, descriptio
                     <Input
                         label="Da"
                         placeholder=""
-                        value={start}
+                        name="start"
+                        initialValue={start}
                         type="date"
                     ></Input>
                     <Input
                         label="A"
                         placeholder=""
-                        value={end}
+                        name="end"
+                        initialValue={end}
                         type="date"
                     ></Input>
                 </div>
                 <Input
                     label="Responsabilità principali"
                     placeholder=""
-                    value={description}
-                    type="text"
+                    initialValue={description}
+                    type="textarea"
                     name="description"
                 ></Input>
                 <button type="submit">Salva</button>

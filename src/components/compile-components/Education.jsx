@@ -1,12 +1,14 @@
 import Input from "./Input";
+import FormHeader from "./FormHeader"
 
-export default function Education({ id, school, degree, start, end, onSubmit }) {
+export default function Education({ formCount, id, school, degree, start, end, onSubmit }) {
     return (
         <div className="form-section">
-            <div className="section-heading">
-                <span>02</span>
-                <h4>Formazione</h4>
-            </div>
+          
+
+            <FormHeader 
+                formCount={formCount}
+                title="Formazione"></FormHeader>
 
             <form action="#" onSubmit={onSubmit}>
                 <Input
@@ -18,14 +20,14 @@ export default function Education({ id, school, degree, start, end, onSubmit }) 
                 <Input
                     label="Scuola"
                     placeholder=""
-                    value={school}
+                    initialValue={school}
                     type="text"
                     name="school"
                 ></Input>
                 <Input
                     label="Titolo"
                     placeholder=""
-                    value={degree}
+                    initialValue={degree}
                     type="text"
                     name="degree"
                 ></Input>
@@ -33,14 +35,14 @@ export default function Education({ id, school, degree, start, end, onSubmit }) 
                     <Input
                         label="Inizio"
                         placeholder=""
-                        value={start}
+                        initialValue={start}
                         type="date"
                         name="start"
                     ></Input>
                     <Input
                         label="Fine"
                         placeholder=""
-                        value={end}
+                        initialValue={end}
                         type="date"
                         name="end"
                     ></Input>
