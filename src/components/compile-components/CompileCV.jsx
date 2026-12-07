@@ -79,8 +79,28 @@ export default function CompileCV({cv, setCV, setPage}) {
         }))
     }
 
+    function handleDeletExperience(id) {
+        setCV(prevCv => ({
+            ...prevCv,
+            experience: prevCv.experience.filter(exp => exp.id !== id),
+        }));
+    }
+
+    function handleDeletEducation(id) {
+        setCV(prevCv => ({
+            ...prevCv,
+            education: prevCv.education.filter(edu => edu.id !== id),
+        }));
+    }
+
     function createCV() {
         const forms = document.querySelectorAll("form");
+
+         for (const form of forms) {
+            if (!form.reportValidity()) {
+                return;
+            }
+        }
         forms.forEach(form => form.dispatchEvent(new CustomEvent("submit", {
             bubbles: true,
             cancelable: true,
@@ -106,6 +126,7 @@ export default function CompileCV({cv, setCV, setPage}) {
                     formCount={++formCount}
                     {...edu}
                     onSubmit={handleEducationSubmit}
+                    handleDelete={handleDeletEducation}
                 ></Education>
             )
         })}
@@ -119,6 +140,7 @@ export default function CompileCV({cv, setCV, setPage}) {
                     formCount={++formCount}
                     {...exp}
                     onSubmit={handleExperienceSubmit}
+                    handleDelete={handleDeletExperience}
                 ></Experience>
             )
         })}

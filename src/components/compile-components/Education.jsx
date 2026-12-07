@@ -1,14 +1,16 @@
 import Input from "./Input";
 import FormHeader from "./FormHeader"
 
-export default function Education({ formCount, id, school, degree, start, end, onSubmit }) {
+export default function Education({ formCount, id, school, degree, start, end, onSubmit,handleDelete }) {
     return (
         <div className="form-section">
           
 
             <FormHeader 
                 formCount={formCount}
-                title="Formazione"></FormHeader>
+                title="Formazione"
+                onDelete={handleDelete}
+                id={id}></FormHeader>
 
             <form action="#" onSubmit={onSubmit}>
                 <Input

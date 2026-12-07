@@ -8,6 +8,7 @@ export default function PersonalInfo({formCount, name, surname, email, phone, is
             <FormHeader 
                 formCount={formCount}
                 title="Informazioni personali"
+                showDel={false}
             >
             </FormHeader>
 

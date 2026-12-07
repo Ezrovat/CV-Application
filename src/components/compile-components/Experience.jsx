@@ -1,12 +1,14 @@
 import FormHeader from "./FormHeader";
 import Input from "./Input";
 
-export default function Experience({formCount,id,company, position, start, end, description, onSubmit}) {
+export default function Experience({formCount,id,company, position, start, end, description, onSubmit, handleDelete }) {
     return (
         <div className="form-section">
             <FormHeader 
                 formCount={formCount}
                 title="Esperienza"
+                onDelete={handleDelete}
+                id={id}
             >
             </FormHeader>
 
